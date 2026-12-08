@@ -7,6 +7,9 @@
   --accent: #0b7285;
   --accent-text: #ffffff;
   --width: 62rem;
+  --icon-contact: 3.0rem;  /* email, LinkedIn, GitHub, itch.io (header and footer) */
+  --icon-button: 1.3rem;   /* code and book buttons on the project cards */
+  --icon-toggle: 1.3rem;   /* light/dark toggle in the top-right corner */
   color-scheme: light dark;
 }
 /* Dark colors. They appear twice on purpose (system dark mode, and the toggle),
@@ -49,6 +52,22 @@ img, video { max-width: 100%; display: block; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+.icon {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.i-email    { --icon: url("icons/envelope.svg"); }
+.i-linkedin { --icon: url("icons/linkedin.svg"); }
+.i-github   { --icon: url("icons/github.svg"); }
+.i-itch     { --icon: url("icons/itch-io.svg"); }
+.i-code     { --icon: url("icons/code.svg"); }
+.i-book     { --icon: url("icons/book.svg"); }
+.i-sun      { --icon: url("icons/sun.svg"); }
+.i-moon     { --icon: url("icons/moon.svg"); }
+
 .wrap { max-width: var(--width); margin: 0 auto; padding: 0 1.25rem; }
 
 /* ---------- Header ---------- */
@@ -60,7 +79,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   letter-spacing: -0.03em;
   font-weight: 800;
 }
-.tagline { margin: 0.75rem 0 1.5rem; font-size: 1.25rem; color: var(--muted); max-width: 36rem; }
+.tagline { margin: 0.75rem 0 1rem; font-size: 1.25rem; color: var(--muted); max-width: 36rem; }
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  font-weight: 600;
+}
+.availability::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.header-actions .contact-list { margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
 .button {
   display: inline-block;
@@ -172,7 +209,30 @@ section h2 { margin: 0 0 1.25rem; font-size: 1.6rem; letter-spacing: -0.01em; }
 .card .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 1rem; }
 .card .actions .button { padding: 0.4rem 0.9rem; }
 .card .actions .icon-btn { display: inline-flex; align-items: center; padding: 0.4rem 0.65rem; }
-.icon-btn .icon { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.icon-btn .icon { width: var(--icon-button); height: var(--icon-button); }
+
+/* Featured card: the first project is wide, with a bigger video (wide screens only) */
+@media (min-width: 50rem) {
+  .cards > .card.featured { grid-column: 1 / -1; flex-direction: row; }
+  .card.featured .video-btn { flex: 0 0 58%; width: 58%; aspect-ratio: auto; min-height: 18rem; }
+  .card.featured .card-body { padding: 1.75rem 2rem; }
+  .card.featured h3 { font-size: 1.7rem; }
+  .card.featured .card-body p { font-size: 1.08rem; }
+}
+
+/* Tile that fills the last grid cell */
+.more-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  border: 2px dashed var(--line);
+  border-radius: 0.75rem;
+}
+.more-card h3 { margin: 0 0 0.3rem; font-size: 1.25rem; }
+.more-card p { margin: 0 0 1rem; color: var(--muted); }
 
 /* ---------- Hover effects ---------- */
 /* Colors change on hover for everyone */
@@ -250,7 +310,7 @@ section h2 { margin: 0 0 1.25rem; font-size: 1.6rem; letter-spacing: -0.01em; }
   color: var(--text);
   transition: color 0.15s ease;
 }
-.contact-list .icon { width: 1.75rem; height: 1.75rem; fill: currentColor; transition: transform 0.15s ease; }
+.contact-list .icon { width: var(--icon-contact); height: var(--icon-contact); transition: transform 0.15s ease; }
 .contact-list a:hover, .contact-list a:focus-visible { color: var(--accent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-list a:hover .icon { transform: scale(1.15); }
@@ -265,8 +325,8 @@ section h2 { margin: 0 0 1.25rem; font-size: 1.6rem; letter-spacing: -0.01em; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: calc(var(--icon-toggle) + 1.2rem);
+  height: calc(var(--icon-toggle) + 1.2rem);
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -276,7 +336,7 @@ section h2 { margin: 0 0 1.25rem; font-size: 1.6rem; letter-spacing: -0.01em; }
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle .icon { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.theme-toggle .icon { width: var(--icon-toggle); height: var(--icon-toggle); }
 
 .to-top { font-size: 0.95rem; }
 
